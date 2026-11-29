@@ -64,6 +64,17 @@ export const ThemeProvider = ({ children }) => {
   }, [isDark]);
 
   const toggleTheme = () => {
+    const root = document.documentElement;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      // Fade colors on every element for the length of the switch only
+      root.classList.add('theme-switching');
+      clearTimeout(window.__themeSwitchTimer);
+      window.__themeSwitchTimer = setTimeout(
+        () => root.classList.remove('theme-switching'),
+        400
+      );
+    }
     setIsDark(prev => !prev);
   };
 
