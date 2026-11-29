@@ -14,7 +14,7 @@ const projects = [
     category: "AI tooling · ATS analysis",
     tagline:
       "An AI-powered resume analyzer that scores ATS compatibility against a job description and generates accept/reject-able rewrite suggestions.",
-    imgSrc: "/images/project12.png",
+    imgSrc: "/images/project12.jpg",
     tags: ["Next.js 15", "TypeScript", "Claude 3.5 Sonnet", "Zod", "AWS Amplify", "CI/CD"],
     projectLink: "https://resumelenslite.vercel.app",
     repoLink: "https://github.com/nishant-k02/ResumeLens",
