@@ -104,19 +104,17 @@ const skillCategories = [
 const Skills = () => {
   return (
     <section id="skills" className="section">
-      <div className="blob -left-40 top-20 h-96 w-96 bg-brand-500/20" aria-hidden="true" />
-
       <div className="container">
         <div className="section-head reveal lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-4">
-            <span className="eyebrow">03 — Toolbox</span>
+            <span className="eyebrow">03 / Toolbox</span>
             <h2 className="headline-2">
-              Skills &amp; <span className="text-gradient">technologies</span>
+              Languages, frameworks and platforms
             </h2>
           </div>
           <p className="max-w-[44ch] text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-            The languages, frameworks and platforms I work with most, across
-            backend services, data stores, cloud infrastructure and LLM tooling.
+            What I work with most, across backend services, data stores, cloud
+            infrastructure and LLM tooling.
           </p>
         </div>
 
@@ -124,28 +122,23 @@ const Skills = () => {
           {skillCategories.map((category, i) => (
             <div
               key={category.title}
-              className={`card card-hover reveal group flex flex-col p-6 ${i === skillCategories.length - 1 && skillCategories.length % 3 === 1 ? "lg:col-span-3" : ""}`}
+              className={`card reveal flex flex-col p-5 ${i === skillCategories.length - 1 && skillCategories.length % 3 === 1 ? "lg:col-span-3" : ""}`}
               style={{ transitionDelay: `${(i % 3) * 90}ms` }}
             >
-              <div className="mb-5 flex items-center gap-3">
-                <span className="icon-tile transition-transform duration-300 group-hover:scale-105">
-                  <span className="material-symbols-rounded text-[22px]">{category.icon}</span>
-                </span>
-                <div>
+              <div className="mb-4 flex items-baseline justify-between gap-3">
                   <h3 className="title-1">{category.title}</h3>
-                  <p className="text-xs text-ink-500 dark:text-ink-400">
-                    {category.skills.length} tools
+                  <p className="font-mono text-xs text-ink-500 dark:text-ink-400">
+                    {String(category.skills.length).padStart(2, "0")}
                   </p>
-                </div>
               </div>
 
               <ul className={`grid grid-cols-2 gap-2 ${i === skillCategories.length - 1 && skillCategories.length % 3 === 1 ? "lg:grid-cols-6" : ""}`}>
                 {category.skills.map((skill) => (
                   <li
                     key={skill.label}
-                    className="flex items-center gap-2.5 rounded-xl border border-ink-200/70 bg-white/60 px-3 py-2 text-sm font-medium text-ink-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:bg-white dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-ink-100 dark:hover:border-brand-400/40 dark:hover:bg-white/[0.06]"
+                    className="flex h-10 items-center gap-2.5 rounded-lg border border-black/[0.08] px-2 text-[13px] text-ink-800 transition-colors duration-150 hover:border-black/20 dark:border-white/[0.08] dark:text-ink-100 dark:hover:border-white/20"
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-white p-1 ring-soft dark:bg-white/90">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded bg-white p-1 ring-soft dark:bg-white/90">
                       <img
                         src={skill.imgSrc}
                         alt=""
