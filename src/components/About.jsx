@@ -1,24 +1,30 @@
 import { useState } from "react";
 
 const stats = [
-  { label: "Projects done", value: "15+" },
+  { label: "Projects", value: "15+" },
   { label: "Years of experience", value: "1+" },
   { label: "Master's GPA", value: "3.8" },
 ];
 
+// Every figure comes from the bio: percent change, in the direction that is better.
+const outcomes = [
+  { value: 97, label: "Fewer Firestore calls", where: "GCP reporting pipeline" },
+  { value: 83, label: "Less manual ETL effort", where: "Nokia RAG pipeline", lead: true },
+  { value: 71, label: "Less manual review time", where: "ONEBIT categorisation" },
+  { value: 50, label: "Higher processing throughput", where: "Nokia PCAP analysis" },
+  { value: 20, label: "Shorter code review time", where: "Nokia review automation" },
+];
+
 const highlights = [
   {
-    icon: "auto_awesome",
     title: "AI & RAG systems",
     text: "Built an internal RAG pipeline at Nokia that cut manual ETL effort by 83% and sped up automated test-plan generation.",
   },
   {
-    icon: "cloud_done",
     title: "Cloud-native backends",
     text: "Async reporting pipelines on GCP Pub/Sub and Cloud Functions, Firestore query optimisation with 97% fewer DB calls.",
   },
   {
-    icon: "groups",
     title: "Mentoring & leadership",
     text: "Graduate Teaching Assistant at IIT and Android Developer Lead for a 50-student team at GDSC Pune.",
   },
@@ -26,17 +32,14 @@ const highlights = [
 
 const principles = [
   {
-    icon: "verified",
     title: "Production-ready by default",
     text: "Reliability, testing and observability are built in, not added afterwards.",
   },
   {
-    icon: "insights",
     title: "Measurable outcomes",
     text: "Every system is tied to a metric it is expected to move, and measured against it.",
   },
   {
-    icon: "handshake",
     title: "Built with the team",
     text: "Clear pull requests, documentation and mentoring keep the whole team moving.",
   },
@@ -49,18 +52,16 @@ const About = () => {
     <section id="about" className="section">
       <div className="container">
         <div className="section-head reveal">
-          <span className="eyebrow">01 — About me</span>
+          <span className="eyebrow">01 / About</span>
           <h2 className="headline-2">
-            Software Engineer &amp;{" "}
-            <span className="text-gradient">AI enthusiast</span>
+            Software engineer working on full‑stack and AI systems
           </h2>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          {/* Bio card */}
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="card reveal p-6 sm:p-8">
-            <p className="text-brand-600 dark:text-brand-300 text-sm font-semibold">
-              Full‑Stack • Cloud Architecture • AI‑Driven Systems
+            <p className="font-mono text-xs text-ink-500 dark:text-ink-400">
+              Full-stack · Cloud architecture · AI-driven systems
             </p>
 
             <p className="mt-4 text-[15px] leading-relaxed text-ink-700 dark:text-ink-200">
@@ -70,18 +71,21 @@ const About = () => {
               completed my Master&apos;s in Computer Science at Illinois
               Institute of Technology with a 3.8 GPA. During my program, I also
               worked as a Graduate Teaching Assistant and led coding sessions
-              for students in software engineering courses. At Nokia, I built an
-              internal RAG pipeline using ChromaDB to automate ETL processing
-              for feature PDFs. The system reduced manual effort by 83% and
-              improved how teams generated automated test plans. I also
-              developed a code review automation pipeline that reduced review
-              time by 20% and built a PCAP traffic analysis tool that increased
-              processing throughput by 50%. Previously at ONEBIT, I improved
-              transaction categorization for 200–400 businesses by building
-              intelligent filters and AI-based categorization systems. This
-              reduced manual review time by 71% and improved reporting accuracy.
-              I also helped increase platform reliability by implementing
-              automated testing with 90%+ test coverage.
+              for students in software engineering courses.
+            </p>
+            <p className="mt-4 text-[15px] leading-relaxed text-ink-700 dark:text-ink-200">
+              At Nokia, I built an internal RAG pipeline using ChromaDB to
+              automate ETL processing for feature PDFs. The system reduced
+              manual effort by 83% and improved how teams generated automated
+              test plans. I also developed a code review automation pipeline
+              that reduced review time by 20% and built a PCAP traffic analysis
+              tool that increased processing throughput by 50%. Previously at
+              ONEBIT, I improved transaction categorization for 200–400
+              businesses by building intelligent filters and AI-based
+              categorization systems. This reduced manual review time by 71% and
+              improved reporting accuracy. I also helped increase platform
+              reliability by implementing automated testing with 90%+ test
+              coverage.
             </p>
 
             <div className={`md:block ${isExpanded ? "block" : "hidden"}`}>
@@ -98,7 +102,7 @@ const About = () => {
 
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200 md:hidden"
+              className="mt-3 inline-flex items-center gap-1 text-sm text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 md:hidden"
             >
               {isExpanded ? "View less" : "View more"}
               <span
@@ -112,60 +116,92 @@ const About = () => {
 
             <div className="divider my-6" />
 
-            <div className="grid gap-3 sm:grid-cols-3">
-              {principles.map(({ icon, title, text }) => (
-                <div
-                  key={title}
-                  className="rounded-2xl border border-ink-200/70 bg-white/60 p-4 dark:border-white/[0.06] dark:bg-white/[0.03]"
-                >
-                  <span className="material-symbols-rounded text-[22px] text-brand-500">
-                    {icon}
-                  </span>
-                  <p className="mt-2 text-sm font-semibold">{title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-600 dark:text-ink-300">
-                    {text}
-                  </p>
+            <dl className="grid grid-cols-3 gap-4">
+              {stats.map(({ label, value }) => (
+                <div key={label}>
+                  <dd className="font-display text-3xl font-medium tabular-nums leading-none">
+                    {value}
+                  </dd>
+                  <dt className="mt-2 text-xs text-ink-500 dark:text-ink-400">
+                    {label}
+                  </dt>
                 </div>
               ))}
-            </div>
+            </dl>
 
             <div className="divider my-6" />
 
-            <div className="grid grid-cols-3 gap-4">
-              {stats.map(({ label, value }) => (
-                <div key={label}>
-                  <p className="font-display text-2xl font-semibold sm:text-3xl">
-                    <span className="text-gradient">{value}</span>
+            <ul className="grid gap-5 sm:grid-cols-3">
+              {principles.map(({ title, text }) => (
+                <li key={title}>
+                  <p className="text-sm font-medium">{title}</p>
+                  <p className="mt-1 text-[13px] leading-5 text-ink-600 dark:text-ink-300">
+                    {text}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-ink-500 dark:text-ink-300">
-                    {label}
-                  </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Highlights */}
-          <div className="grid content-start gap-4">
-            {highlights.map(({ icon, title, text }, i) => (
-              <div
-                key={title}
-                className="card card-hover reveal flex gap-4 p-5"
-                style={{ transitionDelay: `${100 + i * 90}ms` }}
-              >
-                <span className="icon-tile">
-                  <span className="material-symbols-rounded text-[22px]">
-                    {icon}
-                  </span>
+          <div className="grid content-start gap-6">
+            {/* Moment: the measured outcomes, one accent for the lead result */}
+            <figure
+              className="card reveal p-6"
+              style={{ transitionDelay: "80ms" }}
+            >
+              <figcaption className="flex items-baseline justify-between gap-4">
+                <span className="title-1">Measured outcomes</span>
+                <span className="font-mono text-xs text-ink-500 dark:text-ink-400">
+                  % improvement
                 </span>
-                <div>
+              </figcaption>
+              <ul className="mt-6 grid gap-5">
+                {outcomes.map(({ value, label, where, lead }) => (
+                  <li key={label}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="text-sm text-ink-800 dark:text-ink-100">
+                        {label}
+                      </span>
+                      <span className="font-mono text-sm tabular-nums text-ink-900 dark:text-ink-50">
+                        {value}%
+                      </span>
+                    </div>
+                    <div
+                      className="mt-2 h-1.5 rounded-sm bg-ink-100 dark:bg-ink-800"
+                      role="img"
+                      aria-label={`${label}: ${value}%`}
+                    >
+                      <div
+                        className={`h-full rounded-sm ${
+                          lead
+                            ? "bg-brand-400"
+                            : "bg-ink-300 dark:bg-ink-600"
+                        }`}
+                        style={{ width: `${value}%` }}
+                      />
+                    </div>
+                    <p className="mt-1.5 font-mono text-xs text-ink-500 dark:text-ink-400">
+                      {where}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </figure>
+
+            <ul className="grid gap-4">
+              {highlights.map(({ title, text }, i) => (
+                <li
+                  key={title}
+                  className="reveal border-t border-black/[0.08] pt-4 dark:border-white/[0.08]"
+                  style={{ transitionDelay: `${120 + i * 40}ms` }}
+                >
                   <h3 className="title-1">{title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
                     {text}
                   </p>
-                </div>
-              </div>
-            ))}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
