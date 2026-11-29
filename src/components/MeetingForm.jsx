@@ -262,7 +262,7 @@ const MeetingForm = () => {
       <div className="flex h-full flex-col">
         <div>
           <span className="chip-brand">Live availability</span>
-          <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight">
+          <h3 className="mt-4 font-display text-2xl font-medium tracking-tight">
             Book a {MEETING_MINUTES}-minute call
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
@@ -274,13 +274,13 @@ const MeetingForm = () => {
         <ul className="mt-6 space-y-3">
           {facts.map(({ icon, label, value, sub }) => (
             <li key={label} className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-ink-200/80 bg-white/70 text-brand-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-brand-300">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-ink-200/80 bg-white/70 text-ink-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-ink-400">
                 <span className="material-symbols-rounded text-[20px]">
                   {icon}
                 </span>
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                <p className="text-xs font-medium  text-ink-500 dark:text-ink-400">
                   {label}
                 </p>
                 <p className="text-sm font-medium text-ink-900 dark:text-ink-50">
@@ -318,12 +318,12 @@ const MeetingForm = () => {
   if (status === "done" && booked) {
     return (
       <div className="text-center">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-gradient text-white shadow-glow-sm">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-400 text-ink-950 ">
           <span className="material-symbols-rounded text-[28px]">
             event_available
           </span>
         </span>
-        <h3 className="mt-4 font-display text-xl font-semibold">
+        <h3 className="mt-4 font-display text-xl font-medium">
           Request sent
         </h3>
         <p className="mx-auto mt-2 max-w-[42ch] text-sm text-ink-600 dark:text-ink-300">
@@ -350,10 +350,10 @@ const MeetingForm = () => {
 
         <div className="mt-5 rounded-2xl border border-ink-200/70 bg-white/70 p-4 text-left dark:border-white/[0.06] dark:bg-white/[0.03]">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-rounded text-[18px] text-brand-500">
+            <span className="material-symbols-rounded text-[18px] text-ink-500 dark:text-ink-400">
               videocam
             </span>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500 dark:text-ink-400">
+            <p className="text-xs font-medium  text-ink-500 dark:text-ink-400">
               Video call link
             </p>
           </div>
@@ -378,7 +378,7 @@ const MeetingForm = () => {
                 }
               }}
               aria-label="Copy meeting link"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-ink-200 text-ink-600 transition-colors hover:border-brand-300 hover:text-brand-600 dark:border-white/10 dark:text-ink-300 dark:hover:border-brand-400/50 dark:hover:text-brand-300"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-ink-200 text-ink-600 transition-colors hover:border-black/25 hover:text-ink-900 dark:border-white/10 dark:text-ink-300 dark:dark:hover:border-white/25 dark:hover:text-brand-300"
             >
               <span className="material-symbols-rounded text-[16px]">
                 {copied ? "check" : "content_copy"}
@@ -423,7 +423,7 @@ const MeetingForm = () => {
             setBooked(null);
             setSlot("");
           }}
-          className="mt-6 text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200"
+          className="mt-6 text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200"
         >
           Request another time
         </button>
@@ -439,7 +439,7 @@ const MeetingForm = () => {
           event_available
         </span>
         <div>
-          <p className="text-sm font-semibold">Recruiter &amp; intro calls</p>
+          <p className="text-sm font-medium">Recruiter &amp; intro calls</p>
           <p className="text-xs text-ink-600 dark:text-ink-300">
             Weekdays · {WORK_START.replace(":00", "")}:00 AM – 5:00 PM{" "}
             {HOST_TIMEZONE_LABEL} · {MEETING_MINUTES} min
@@ -501,16 +501,16 @@ const MeetingForm = () => {
                   role="radio"
                   aria-checked={active}
                   onClick={() => setSlot(time)}
-                  className={`rounded-xl border px-2 py-2 text-center transition-all ${
+                  className={`rounded-xl border px-2 py-2 text-center transition-colors ${
                     active
-                      ? "border-transparent bg-brand-gradient text-white shadow-glow-sm"
-                      : "border-ink-200 bg-white/60 text-ink-800 hover:-translate-y-0.5 hover:border-brand-300 dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-ink-100 dark:hover:border-brand-400/40"
+                      ? "border-transparent bg-brand-400 text-ink-950 "
+                      : "border-ink-200 bg-white/60 text-ink-800 hover:border-brand-300 dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-ink-100 dark:hover:border-brand-400/40"
                   }`}
                 >
-                  <span className="block text-sm font-semibold">{host}</span>
+                  <span className="block text-sm font-medium">{host}</span>
                   {differentZone && (
                     <span
-                      className={`block text-[10px] ${active ? "text-white/80" : "text-ink-500 dark:text-ink-400"}`}
+                      className={`block text-[10px] ${active ? "text-ink-950/70" : "text-ink-500 dark:text-ink-400"}`}
                     >
                       {local} local
                     </span>
@@ -570,7 +570,7 @@ const MeetingForm = () => {
       <div className="mt-4">
         <label htmlFor="m-notes" className="label">
           Additional details{" "}
-          <span className="font-normal text-ink-400">(optional)</span>
+          <span className="font-normal text-ink-500 dark:text-ink-400">(optional)</span>
         </label>
         <textarea
           id="m-notes"

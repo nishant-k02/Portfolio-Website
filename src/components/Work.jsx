@@ -34,17 +34,13 @@ const Work = () => {
 
   return (
     <section id="work" className="section">
-      <div
-        className="blob right-0 top-10 h-80 w-80 bg-brand-500/20"
-        aria-hidden="true"
-      />
 
       <div className="container">
         <div className="section-head reveal lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-4">
-            <span className="eyebrow">04 — Selected work</span>
+            <span className="eyebrow">04 / Selected work</span>
             <h2 className="headline-2">
-              Projects I&apos;m <span className="text-gradient">proud of</span>
+              Selected projects
             </h2>
             <p className="max-w-[52ch] text-sm leading-relaxed text-ink-600 dark:text-ink-300">
               Each case study covers the problem, the architecture and the
@@ -81,18 +77,18 @@ const Work = () => {
               src={featured.imgSrc}
               alt={featured.title}
               loading="lazy"
-              className="img-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="img-cover transition-transform duration-500 "
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/40 to-transparent md:bg-gradient-to-r" />
           </button>
           <div className="flex flex-col p-6 sm:p-8">
             <div className="flex items-center gap-2">
               <span className="chip-brand">Featured</span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-500 dark:text-ink-400">
+              <span className="text-[11px] font-medium  text-ink-500 dark:text-ink-400">
                 {featured.category}
               </span>
             </div>
-            <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h3 className="mt-4 font-display text-2xl font-medium tracking-tight sm:text-3xl">
               {featured.title}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
@@ -102,10 +98,10 @@ const Work = () => {
             <div className="mt-5 grid grid-cols-3 gap-3 border-y border-ink-200/70 py-4 dark:border-white/[0.06]">
               {featured.stats.map((s) => (
                 <div key={s.label} className="min-w-0">
-                  <p className="font-display text-lg font-semibold leading-tight">
-                    <span className="text-gradient">{s.value}</span>
+                  <p className="font-display text-lg font-medium leading-tight">
+                    {s.value}
                   </p>
-                  <p className="mt-0.5 text-[10px] uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                  <p className="mt-0.5 text-[10px]  text-ink-500 dark:text-ink-400">
                     {s.label}
                   </p>
                 </div>
@@ -181,7 +177,7 @@ const Work = () => {
         </div>
 
         <p className="mt-8 text-center text-sm text-ink-500 dark:text-ink-400">
-          <span className="font-semibold text-brand-600 dark:text-brand-300">
+          <span className="font-medium text-ink-500 dark:text-ink-400">
             {projects.length}
           </span>{" "}
           projects. More on{" "}

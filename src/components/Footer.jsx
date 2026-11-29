@@ -22,13 +22,11 @@ const Footer = () => {
       <div className="container">
         {/* CTA */}
         <div className="card relative overflow-hidden p-8 sm:p-12">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-gradient opacity-30 blur-3xl" aria-hidden="true" />
-          <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-violet-500/30 blur-3xl" aria-hidden="true" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr]">
             <div>
               <span className="eyebrow">Open to opportunities</span>
               <h2 className="headline-1 mt-4 !text-4xl lg:!text-5xl">
-                Let&apos;s work <span className="text-gradient">together</span>
+                Let&apos;s work together
               </h2>
               <p className="lead mt-4 max-w-[46ch]">
                 Whether it&apos;s a role, a product idea or a technical problem,
@@ -54,9 +52,9 @@ const Footer = () => {
                 width={36}
                 height={36}
                 alt="Logo"
-                className="brightness-0 transition-all duration-300 dark:brightness-100"
+                className="brightness-0 transition-colors duration-300 dark:brightness-100"
               />
-              <span className="font-display text-lg font-semibold tracking-tight">
+              <span className="font-display text-lg font-medium tracking-tight">
                 Nishant Khandhar
               </span>
             </a>
@@ -67,7 +65,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+            <p className="mb-3 text-xs font-medium  text-ink-500 dark:text-ink-400">
               Sitemap
             </p>
             <ul className="space-y-2">
@@ -85,7 +83,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+            <p className="mb-3 text-xs font-medium  text-ink-500 dark:text-ink-400">
               Socials
             </p>
             <ul className="space-y-2">

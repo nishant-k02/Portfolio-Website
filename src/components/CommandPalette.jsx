@@ -96,7 +96,7 @@ const CommandPalette = ({ open, onClose, onToggleTheme }) => {
       <button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-ink-950/60 backdrop-blur-sm" />
       <div className="animate-reveal relative w-full max-w-lg overflow-hidden rounded-2xl border border-ink-200/70 bg-white shadow-2xl dark:border-white/10 dark:bg-ink-900">
         <div className="flex items-center gap-3 border-b border-ink-200/70 px-4 dark:border-white/[0.06]">
-          <span className="material-symbols-rounded text-[20px] text-ink-400">search</span>
+          <span className="material-symbols-rounded text-[20px] text-ink-500 dark:text-ink-400">search</span>
           <input
             ref={inputRef}
             value={query}
@@ -121,7 +121,7 @@ const CommandPalette = ({ open, onClose, onToggleTheme }) => {
             return (
               <li key={cmd.label} role="option" aria-selected={i === active}>
                 {showGroup && (
-                  <p className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">
+                  <p className="px-3 pb-1 pt-3 text-[10px] font-medium  text-ink-500 dark:text-ink-400">
                     {cmd.group}
                   </p>
                 )}
@@ -135,7 +135,7 @@ const CommandPalette = ({ open, onClose, onToggleTheme }) => {
                 >
                   <span
                     className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${
-                      i === active ? "bg-brand-gradient text-white" : "bg-ink-100 text-ink-600 dark:bg-white/[0.06] dark:text-ink-300"
+                      i === active ? "bg-brand-400 text-ink-950" : "bg-ink-100 text-ink-600 dark:bg-white/[0.06] dark:text-ink-300"
                     }`}
                   >
                     <span className="material-symbols-rounded text-[18px]">{cmd.icon}</span>
@@ -145,7 +145,7 @@ const CommandPalette = ({ open, onClose, onToggleTheme }) => {
                     <span className="block truncate text-xs text-ink-500 dark:text-ink-400">{cmd.hint}</span>
                   </span>
                   {i === active && (
-                    <span className="material-symbols-rounded text-[18px] text-brand-500">keyboard_return</span>
+                    <span className="material-symbols-rounded text-[18px] text-ink-500 dark:text-ink-400">keyboard_return</span>
                   )}
                 </button>
               </li>

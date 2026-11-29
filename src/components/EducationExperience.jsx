@@ -213,23 +213,22 @@ const EducationExperience = () => {
 
   return (
     <section id="education-experience" className="section">
-      <div className="blob -right-32 top-1/3 h-96 w-96 bg-violet-500/20" aria-hidden="true" />
 
       <div className="container">
-        <div className="section-head reveal items-center text-center">
-          <span className="eyebrow">02 — Journey</span>
+        <div className="section-head reveal">
+          <span className="eyebrow">02 / Journey</span>
           <h2 className="headline-2">
-            Education &amp; <span className="text-gradient">work experience</span>
+            Education &amp; work experience
           </h2>
 
           {/* Tabs */}
           <div
-            className="relative mt-2 inline-flex rounded-full border border-ink-200/80 bg-white/70 p-1 backdrop-blur dark:border-white/10 dark:bg-white/[0.04]"
+            className="relative mt-2 inline-flex rounded-xl border border-black/[0.08] bg-white p-1 dark:border-white/[0.08] dark:bg-ink-900"
             role="tablist"
           >
             <span
               ref={pillRef}
-              className="absolute inset-y-1 rounded-full bg-brand-gradient shadow-glow-sm transition-[left,width] duration-300 ease-out"
+              className="absolute inset-y-1 rounded-lg bg-ink-100 transition-[left,width] duration-300 ease-out dark:bg-ink-800"
               aria-hidden="true"
             />
             {tabs.map(({ key, label, icon }) => (
@@ -239,9 +238,9 @@ const EducationExperience = () => {
                 role="tab"
                 aria-selected={activeTab === key}
                 onClick={() => setActiveTab(key)}
-                className={`relative z-10 inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-300 sm:px-5 ${
+                className={`relative z-10 inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm transition-colors duration-300 sm:px-5 ${
                   activeTab === key
-                    ? "text-white"
+                    ? "text-ink-900 dark:text-white"
                     : "text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white"
                 }`}
               >
@@ -264,7 +263,7 @@ const EducationExperience = () => {
               return (
                 <li key={item.id} className="relative">
                   <span
-                    className={`absolute -left-[1.62rem] top-7 hidden h-2.5 w-2.5 rounded-full ring-4 ring-[#f7f7fb] transition-colors dark:ring-ink-950 lg:block ${
+                    className={`absolute -left-[1.62rem] top-7 hidden h-2.5 w-2.5 rounded-full ring-4 ring-[#fafafa] transition-colors dark:ring-ink-950 lg:block ${
                       active ? "bg-brand-500" : "bg-ink-300 dark:bg-ink-600"
                     }`}
                     aria-hidden="true"
@@ -272,9 +271,9 @@ const EducationExperience = () => {
                   <button
                     onClick={() => setSelectedId(item.id)}
                     aria-pressed={active}
-                    className={`card w-full p-5 text-left transition-all ${
+                    className={`card w-full p-5 text-left transition-colors ${
                       active
-                        ? "border-brand-300/70 shadow-glow-sm dark:border-brand-400/50"
+                        ? "border-brand-300/70  dark:border-brand-400/50"
                         : "card-hover"
                     }`}
                   >
@@ -287,7 +286,7 @@ const EducationExperience = () => {
                       </div>
                       <span
                         className={`material-symbols-rounded shrink-0 text-[20px] transition-transform ${
-                          active ? "translate-x-0 text-brand-500" : "-translate-x-1 text-ink-400"
+                          active ? "translate-x-0 text-ink-500 dark:text-ink-400" : "-translate-x-1 text-ink-500 dark:text-ink-400"
                         }`}
                       >
                         arrow_forward
@@ -325,10 +324,10 @@ const EducationExperience = () => {
                     </span>
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-display text-2xl font-semibold tracking-tight">
+                    <h3 className="font-display text-2xl font-medium tracking-tight">
                       {selectedItem.position}
                     </h3>
-                    <p className="mt-1 font-medium text-brand-600 dark:text-brand-300">
+                    <p className="mt-1 font-medium text-ink-500 dark:text-ink-400">
                       {selectedItem.company}
                     </p>
                   </div>
@@ -355,21 +354,21 @@ const EducationExperience = () => {
 
                 {selectedItem.type === "experience" ? (
                   <>
-                    <h4 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                      <span className="material-symbols-rounded text-[18px] text-brand-500">star</span>
+                    <h4 className="mb-4 flex items-center gap-2 text-sm font-medium  text-ink-500 dark:text-ink-400">
+                      <span className="material-symbols-rounded text-[18px] text-ink-500 dark:text-ink-400">star</span>
                       Key achievements
                     </h4>
                     <ul className="space-y-3">
                       {selectedItem.responsibilities.map((r, idx) => (
                         <li key={idx} className="flex gap-3">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gradient" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-400" />
                           <p className="text-[15px] leading-relaxed text-ink-700 dark:text-ink-200">{r}</p>
                         </li>
                       ))}
                     </ul>
 
-                    <h4 className="mb-3 mt-7 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                      <span className="material-symbols-rounded text-[18px] text-brand-500">code</span>
+                    <h4 className="mb-3 mt-7 flex items-center gap-2 text-sm font-medium  text-ink-500 dark:text-ink-400">
+                      <span className="material-symbols-rounded text-[18px] text-ink-500 dark:text-ink-400">code</span>
                       Technologies used
                     </h4>
                     <div className="flex flex-wrap gap-2">
@@ -380,8 +379,8 @@ const EducationExperience = () => {
                   </>
                 ) : (
                   <>
-                    <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                      <span className="material-symbols-rounded text-[18px] text-brand-500">menu_book</span>
+                    <h4 className="mb-3 flex items-center gap-2 text-sm font-medium  text-ink-500 dark:text-ink-400">
+                      <span className="material-symbols-rounded text-[18px] text-ink-500 dark:text-ink-400">menu_book</span>
                       Relevant coursework
                     </h4>
                     <div className="flex flex-wrap gap-2">

@@ -27,10 +27,9 @@ const Header = ({ onOpenPalette }) => {
                 alt="Nishant Khandhar"
                 className="h-[38px] w-[38px] rounded-full object-cover ring-soft"
               />
-              <span className="absolute -inset-0.5 -z-10 rounded-full bg-brand-gradient opacity-60 blur-[6px]" />
             </span>
-            <span className="hidden font-display text-[15px] font-semibold tracking-tight sm:block">
-              Nishant<span className="text-gradient">.</span>
+            <span className="hidden font-display text-[15px] font-medium sm:block">
+              Nishant Khandhar
             </span>
           </a>
 
@@ -60,7 +59,7 @@ const Header = ({ onOpenPalette }) => {
             </button>
             <ThemeToggle />
             <a href="#contact" className="btn btn-secondary max-md:hidden">
-              Contact Me
+              Contact
             </a>
           </div>
         </div>

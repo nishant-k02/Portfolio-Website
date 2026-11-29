@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 const Section = ({ index, title, children }) => (
   <div className="grid gap-3 border-t border-ink-200/70 py-6 dark:border-white/[0.06] md:grid-cols-[220px_1fr] md:gap-8">
     <div>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">
+      <p className="text-[11px] font-medium  text-ink-500 dark:text-ink-400">
         {index} / {title}
       </p>
     </div>
@@ -63,12 +63,12 @@ const CaseStudyModal = ({ project, onClose, onNext, onPrev }) => {
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="animate-reveal relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-t-3xl border border-ink-200/70 bg-[#f7f7fb] shadow-2xl outline-none scrollbar-thin scrollbar-track-transparent scrollbar-thumb-ink-300 dark:border-white/10 dark:bg-ink-950 dark:scrollbar-thumb-ink-700 sm:rounded-3xl"
+        className="animate-reveal relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-t-3xl border border-ink-200/70 bg-[#fafafa] shadow-2xl outline-none scrollbar-thin scrollbar-track-transparent scrollbar-thumb-ink-300 dark:border-white/10 dark:bg-ink-950 dark:scrollbar-thumb-ink-700 sm:rounded-2xl"
       >
         {/* Header image */}
         <div className="relative aspect-[21/9] overflow-hidden bg-ink-100 dark:bg-ink-900">
           <img src={project.imgSrc} alt={project.title} className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#f7f7fb] via-[#f7f7fb]/40 to-transparent dark:from-ink-950 dark:via-ink-950/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#fafafa] via-[#fafafa]/40 to-transparent dark:from-ink-950 dark:via-ink-950/40" />
 
           <div className="absolute right-4 top-4 flex items-center gap-2">
             {onPrev && (
@@ -90,10 +90,10 @@ const CaseStudyModal = ({ project, onClose, onNext, onPrev }) => {
         <div className="px-5 pb-8 sm:px-8">
           {/* Title block */}
           <div className="-mt-10 relative">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">
+            <p className="text-xs font-medium  text-ink-500 dark:text-ink-400">
               {project.category}
             </p>
-            <h2 id="case-study-title" className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h2 id="case-study-title" className="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">
               {project.title}
             </h2>
             <p className="lead mt-3 max-w-[64ch]">{project.tagline}</p>
@@ -121,10 +121,10 @@ const CaseStudyModal = ({ project, onClose, onNext, onPrev }) => {
           <div className="mt-8 grid grid-cols-3 divide-x divide-ink-200/70 rounded-2xl border border-ink-200/70 bg-white/70 dark:divide-white/[0.06] dark:border-white/[0.06] dark:bg-white/[0.03]">
             {project.stats.map((s) => (
               <div key={s.label} className="px-4 py-4 text-center">
-                <p className="font-display text-lg font-semibold sm:text-2xl">
-                  <span className="text-gradient">{s.value}</span>
+                <p className="font-display text-lg font-medium sm:text-2xl">
+                  {s.value}
                 </p>
-                <p className="mt-1 text-[11px] font-medium uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                <p className="mt-1 text-[11px] font-medium  text-ink-500 dark:text-ink-400">
                   {s.label}
                 </p>
               </div>
@@ -134,7 +134,7 @@ const CaseStudyModal = ({ project, onClose, onNext, onPrev }) => {
           {/* Pipeline */}
           {cs?.pipeline && (
             <div className="mt-8">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">
+              <p className="mb-3 text-[11px] font-medium  text-ink-500 dark:text-ink-400">
                 How it works
               </p>
               <ol className="grid gap-2 sm:grid-cols-5">
@@ -143,13 +143,13 @@ const CaseStudyModal = ({ project, onClose, onNext, onPrev }) => {
                     key={p.step}
                     className="relative rounded-2xl border border-ink-200/70 bg-white/70 p-4 dark:border-white/[0.06] dark:bg-white/[0.03]"
                   >
-                    <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300">
+                    <span className="text-[11px] font-medium text-ink-500 dark:text-ink-400">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <p className="mt-1 font-display text-sm font-semibold">{p.step}</p>
+                    <p className="mt-1 font-display text-sm font-medium">{p.step}</p>
                     <p className="mt-1 text-xs leading-relaxed text-ink-600 dark:text-ink-300">{p.text}</p>
                     {i < cs.pipeline.length - 1 && (
-                      <span className="material-symbols-rounded absolute -right-3 top-1/2 hidden -translate-y-1/2 text-[16px] text-brand-400 sm:block">
+                      <span className="material-symbols-rounded absolute -right-3 top-1/2 hidden -translate-y-1/2 text-[16px] text-ink-500 dark:text-ink-400 sm:block">
                         arrow_forward
                       </span>
                     )}
@@ -172,14 +172,14 @@ const CaseStudyModal = ({ project, onClose, onNext, onPrev }) => {
             <div className="grid gap-4 border-t border-ink-200/70 pt-6 dark:border-white/[0.06] md:grid-cols-2">
               {cs.contribution && (
                 <div className="card p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">
+                  <p className="text-[11px] font-medium  text-ink-500 dark:text-ink-400">
                     What I owned
                   </p>
                   <h3 className="title-1 mt-1">My contribution</h3>
                   <ul className="mt-3 space-y-2">
                     {cs.contribution.map((c) => (
                       <li key={c} className="flex gap-2 text-sm text-ink-700 dark:text-ink-200">
-                        <span className="material-symbols-rounded shrink-0 text-[18px] text-brand-500">check</span>
+                        <span className="material-symbols-rounded shrink-0 text-[18px] text-ink-500 dark:text-ink-400">check</span>
                         {c}
                       </li>
                     ))}
@@ -188,14 +188,14 @@ const CaseStudyModal = ({ project, onClose, onNext, onPrev }) => {
               )}
               {cs.decisions && (
                 <div className="card p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">
+                  <p className="text-[11px] font-medium  text-ink-500 dark:text-ink-400">
                     Key decisions
                   </p>
                   <h3 className="title-1 mt-1">Design decisions</h3>
                   <ul className="mt-3 space-y-2">
                     {cs.decisions.map((d) => (
                       <li key={d} className="flex gap-2 text-sm text-ink-700 dark:text-ink-200">
-                        <span className="material-symbols-rounded shrink-0 text-[18px] text-brand-500">check</span>
+                        <span className="material-symbols-rounded shrink-0 text-[18px] text-ink-500 dark:text-ink-400">check</span>
                         {d}
                       </li>
                     ))}
@@ -207,7 +207,7 @@ const CaseStudyModal = ({ project, onClose, onNext, onPrev }) => {
 
           {/* Tech */}
           <div className="mt-6 border-t border-ink-200/70 pt-6 dark:border-white/[0.06]">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-500 dark:text-ink-400">
+            <p className="mb-3 text-[11px] font-medium  text-ink-500 dark:text-ink-400">
               Built with
             </p>
             <div className="flex flex-wrap gap-2">
