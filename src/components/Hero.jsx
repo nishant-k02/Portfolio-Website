@@ -119,7 +119,7 @@ const Hero = () => {
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="text-ink-500 dark:text-ink-400">Role</span>
                   <span className="text-right text-ink-900 dark:text-ink-50">
-                    Associate AI Software Engineer
+                    AI Software Engineer
                   </span>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
