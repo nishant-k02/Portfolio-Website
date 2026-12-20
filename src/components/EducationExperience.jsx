@@ -4,29 +4,40 @@ const experienceData = [
   // Work Experience
   {
     id: 1,
-    position: "Associate AI Software Engineer",
+    position: "AI Software Engineer",
+    roles: [
+      { title: "AI Software Engineer", period: "Dec 2026 – Present" },
+      { title: "Associate AI Software Engineer", period: "Jun 2026 – Dec 2026" },
+    ],
     company: "Reliance IQ",
     location: "Chicago, IL",
     duration: "Jun 2026 – Present",
     type: "experience",
     headline:
-      "Cut Firestore reads by 97% and shipped an async GCP reporting pipeline for 1000+ part portfolios.",
+      "Owned RelianceIQ's reporting and bulk-import pipelines across 6 services, from Pub/Sub workers to Cloud SQL and AG Grid UIs.",
     responsibilities: [
-      "Maintained a full-stack application for OEM customers, delivering scalable and reliable solutions across frontend and backend systems.",
-      "Optimized Firestore data access by eliminating an N+1 query bottleneck, replacing sequential reads with batched collection-group queries (30-record chunks), reducing database calls by 97% and improving report generation performance.",
-      "Built an asynchronous PDF reporting pipeline using GCP Pub/Sub, Cloud Functions, and email delivery, offloading long-running tasks and enabling scalable processing of 1000+ part portfolios.",
-      "Introduced a real-time job progress tracking feature using Firestore subscriptions (onSnapshot) and React Context, reducing listeners by 67% while enabling live progress and ETA updates.",
-      "Improved application security and reliability across repositories by fixing code quality issues, strengthening tenant isolation, handling edge cases, and reducing potential failure cases.",
+      "Work across the MarketIQ platform spans React/Redux frontends, Flask services and Cloud Functions, with 280+ commits and 40+ PRs merged since September.",
+      "Built the Portfolio Pulse Check report end to end: competitiveness scoring, ReportLab PDF and XLSX output, and async generation over Pub/Sub with a pollable status document. Migrated it from Firestore to Cloud SQL, and traced a production routing bug across 3 services that had left Market Research reports on a stale legacy pipeline.",
+      "Cut Firestore database calls by 97% by replacing an N+1 read pattern with batched collection-group queries, and shipped real-time job progress tracking that reduced listeners by 67%.",
+      "Designed a mapping-driven parts bulk upload: a five-endpoint API, a Gen2 Cloud Function that validates, de-duplicates and loads rows with live progress, and a rejected-rows file. A 1,552-row test workbook produced 1,547 new parts, 3 duplicates and 2 rejected rows; skip/update handling and a stuck-upload sweep followed.",
+      "Built async parts export and the Data Exports page: a restart-safe job design with a start-by deadline and expiry sweep, a list API, and an AG Grid page. Verified against the real dev stack with 40 read and 67 write checks.",
+      "Moved Market Research onto the subsidiary parts API across the grid, vendor review, export and PPC in stacked PRs. Fixed an AG Grid state-mutation bug and a price-rounding bug that could overwrite stored prices, and upgraded to AG Grid 36 so the sales team can jump straight to a page.",
+      "Added organization and subsidiary user management, invitation resend with row locking against a concurrent accept, Manage Profile, and shared design-system parts (Base UI toast, grid theme) used by the Data Cleaning page.",
+      "Migrated pilot customers from Firestore to Cloud SQL with dry-run-first scripts, and diagnosed a staging search outage caused by wrong provider URLs, fixing it with a minimal config change and a recorded rollback.",
     ],
     techStack: [
-      "Flask",
       "Python",
-      "Artificial Intelligence",
+      "Flask",
       "Google Cloud Platform (Pub/Sub, Cloud Functions, Firestore, Cloud SQL, Cloud Storage)",
+      "PostgreSQL",
+      "ReportLab",
       "React",
       "TypeScript",
       "Redux",
-      "REST APIs.",
+      "AG Grid",
+      "SWR",
+      "Zod",
+      "REST APIs",
     ],
   },
   {
@@ -283,6 +294,11 @@ const EducationExperience = () => {
                         <p className="mt-0.5 truncate text-sm text-ink-600 dark:text-ink-300">
                           {item.position}
                         </p>
+                        {item.roles && (
+                          <p className="mt-1 font-mono text-xs text-ink-500 dark:text-ink-400">
+                            Promoted from {item.roles[1].title}
+                          </p>
+                        )}
                       </div>
                       <span
                         className={`material-symbols-rounded shrink-0 text-[20px] transition-transform ${
@@ -332,6 +348,19 @@ const EducationExperience = () => {
                     </p>
                   </div>
                 </div>
+
+                {selectedItem.roles && (
+                  <ol className="mt-5 grid gap-2 font-mono text-xs" aria-label="Roles held">
+                    {selectedItem.roles.map(({ title, period }, i) => (
+                      <li key={title} className="flex items-baseline justify-between gap-4">
+                        <span className={i === 0 ? "text-ink-900 dark:text-ink-50" : "text-ink-500 dark:text-ink-400"}>
+                          {title}
+                        </span>
+                        <span className="text-ink-500 dark:text-ink-400">{period}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
 
                 <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-600 dark:text-ink-300">
                   <span className="inline-flex items-center gap-1.5">
